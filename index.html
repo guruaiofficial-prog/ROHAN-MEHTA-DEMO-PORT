@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rohan Mehta | AI & Robotics Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Professional theme (Deep Blue) */
+            --primary: #2563eb;
+            --accent: #3b82f6;
+            --background: #0f172a;
+            --background-secondary: #1e293b;
+            --text: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --card-bg: rgba(30, 41, 59, 0.8);
+            --glass-bg: rgba(30, 41, 59, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: var(--transition);
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(37, 99, 235, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.05) 0%, transparent 20%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transition);
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-family: 'Roboto Mono', monospace;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            position: relative;
+            padding: 5px 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .theme-toggle {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text);
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(30deg);
+            color: var(--primary);
+        }
+
+        /* Theme Customizer */
+        .theme-customizer {
+            position: fixed;
+            top: 0;
+            right: -350px;
+            width: 350px;
+            height: 100vh;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            z-index: 1001;
+            padding: 20px;
+            overflow-y: auto;
+            transition: right 0.4s ease;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.2);
+            border-left: 1px solid var(--glass-border);
+        }
+
+        .theme-customizer.open {
+            right: 0;
+        }
+
+        .theme-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .theme-header h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .close-theme {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-theme:hover {
+            color: var(--accent);
+        }
+
+        .predefined-themes {
+            margin-bottom: 30px;
+        }
+
+        .predefined-themes h3 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .theme-option {
+            height: 60px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .theme-option:hover {
+            transform: translateY(-3px);
+        }
+
+        .theme-option.active {
+            border: 2px solid var(--text);
+        }
+
+        .custom-colors {
+            margin-bottom: 30px;
+        }
+
+        .custom-colors h3 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .color-picker {
+            margin-bottom: 15px;
+        }
+
+        .color-picker label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .color-picker input {
+            width: 100%;
+            height: 40px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            padding: 120px 0 80px;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        section.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Home Section - ROHAN MEHTA VERSION */
+        .hero {
+            display: flex;
+            align-items: center;
+            min-height: 100vh;
+            padding: 80px 0;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .profile-image {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #4F9DFF;
+            box-shadow: 0 0 40px rgba(79, 157, 255, 0.3);
+            animation: float 6s ease-in-out infinite;
+            z-index: 2;
+            position: relative;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--text-secondary);
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 14px 32px;
+            background: #4F9DFF;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            background: #3b82f6;
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid #4F9DFF;
+            color: #4F9DFF;
+        }
+
+        .cta-button.secondary:hover {
+            background: rgba(79, 157, 255, 0.1);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            justify-content: center;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            border-radius: 50%;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .social-icon:hover {
+            background: #4F9DFF;
+            color: var(--background);
+            transform: translateY(-3px);
+        }
+
+        /* Particle animation background */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Floating AI icon */
+        .floating-ai-icon {
+            position: absolute;
+            top: 50px;
+            right: 30px;
+            font-size: 2rem;
+            color: #4F9DFF;
+            animation: floating 4s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .skills-section {
+            margin-top: 100px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #4F9DFF;
+            border-radius: 2px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #4F9DFF;
+        }
+
+        .skill-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .skill-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.05);
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+
+        .project-content p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .project-tag {
+            background: rgba(79, 157, 255, 0.1);
+            color: #4F9DFF;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            color: #4F9DFF;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .project-link i {
+            margin-left: 8px;
+            transition: var(--transition);
+        }
+
+        .project-link:hover i {
+            transform: translateX(5px);
+        }
+
+        .timeline {
+            margin-top: 80px;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .timeline-content {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            flex: 1;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: -10px;
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            transform: rotate(45deg);
+        }
+
+        .timeline-date {
+            min-width: 140px;
+            padding-right: 30px;
+            text-align: right;
+            color: #4F9DFF;
+            font-weight: 600;
+            padding-top: 10px;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-form {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4F9DFF;
+            box-shadow: 0 0 0 2px rgba(79, 157, 255, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            padding: 14px 32px;
+            background: #4F9DFF;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            background: #3b82f6;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-card h3 i {
+            color: #4F9DFF;
+        }
+
+        .contact-card p {
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            border-radius: 50%;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: #4F9DFF;
+            color: var(--background);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--background-secondary);
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        footer p {
+            color: var(--text-secondary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-text p {
+                margin: 0 auto 30px;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline-item {
+                flex-direction: column;
+            }
+            
+            .timeline-date {
+                text-align: left;
+                padding-right: 0;
+                padding-bottom: 10px;
+            }
+            
+            .timeline-content::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .theme-customizer {
+                width: 100%;
+                right: -100%;
+            }
+
+            .profile-image {
+                width: 240px;
+                height: 240px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-button {
+                width: 100%;
+                max-width: 280px;
+                text-align: center;
+            }
+            
+            .floating-ai-icon {
+                display: none;
+            }
+        }
+
+        /* Utility Classes */
+        .glass-effect {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .text-accent {
+            color: #4F9DFF;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">Rohan Mehta</div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+                <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+                <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-palette"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Theme Customizer -->
+    <div class="theme-customizer" id="themeCustomizer">
+        <div class="theme-header">
+            <h2>Theme Customizer</h2>
+            <button class="close-theme" id="closeTheme">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="predefined-themes">
+            <h3>Predefined Themes</h3>
+            <div class="theme-grid">
+                <div class="theme-option active" data-theme="deep-blue" style="background: linear-gradient(135deg, #2563eb, #3b82f6);"></div>
+                <div class="theme-option" data-theme="nature-green" style="background: linear-gradient(135deg, #4CAF50, #8BC34A);"></div>
+                <div class="theme-option" data-theme="sunset-orange" style="background: linear-gradient(135deg, #FF5722, #FF9800);"></div>
+                <div class="theme-option" data-theme="ocean-blue" style="background: linear-gradient(135deg, #2196F3, #03A9F4);"></div>
+                <div class="theme-option" data-theme="royal-purple" style="background: linear-gradient(135deg, #9C27B0, #673AB7);"></div>
+                <div class="theme-option" data-theme="minimal-gray" style="background: linear-gradient(135deg, #607D8B, #9E9E9E);"></div>
+            </div>
+        </div>
+        
+        <div class="custom-colors">
+            <h3>Custom Colors</h3>
+            <div class="color-picker">
+                <label for="primaryColor">Primary Color</label>
+                <input type="color" id="primaryColor" value="#2563eb">
+            </div>
+            <div class="color-picker">
+                <label for="accentColor">Accent Color</label>
+                <input type="color" id="accentColor" value="#3b82f6">
+            </div>
+            <div class="color-picker">
+                <label for="backgroundColor">Background Color</label>
+                <input type="color" id="backgroundColor" value="#0f172a">
+            </div>
+            <div class="color-picker">
+                <label for="textColor">Text Color</label>
+                <input type="color" id="textColor" value="#f8fafc">
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Section -->
+    <section id="home" class="active">
+        <div id="particles-js"></div>
+        <div class="container">
+            <div class="hero">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1>Rohan Mehta</h1>
+                        <h2>AI & Robotics Developer | Innovating Smart Solutions</h2>
+                        <p>I develop intelligent AI solutions and automation systems, bridging technology and real-world applications. Expertise in AI, robotics, and software development.</p>
+                        <div class="hero-buttons">
+                            <a href="#projects" class="cta-button">View My Projects</a>
+                            <a href="#contact" class="cta-button secondary">Contact Me</a>
+                            <a href="#" class="cta-button secondary">Download Resume</a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <div class="floating-ai-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Rohan Mehta" class="profile-image">
+                        <div class="social-icons">
+                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="skills-section">
+                <h2 class="section-title">My <span class="text-accent">Skills</span></h2>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>Artificial Intelligence</h3>
+                        <p>Machine learning, deep learning, computer vision, and natural language processing with 5+ years of research experience.</p>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>Robotics</h3>
+                        <p>Design and implementation of autonomous systems, robotic manipulation, and motion planning algorithms.</p>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Software Development</h3>
+                        <p>Full-stack development with expertise in Python, C++, ROS, and cloud technologies for AI applications.</p>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3>Automation Systems</h3>
+                        <p>Development of intelligent automation solutions for industrial and commercial applications.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <div class="projects-section">
+                <h2 class="section-title">My <span class="text-accent">Projects</span></h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Robotic Arm Project">
+                        </div>
+                        <div class="project-content">
+                            <h3>Autonomous Robotic System</h3>
+                            <p>An AI-powered robotic system with computer vision for object recognition and autonomous decision making in dynamic environments.</p>
+                            <div class="project-tags">
+                                <span class="project-tag">AI</span>
+                                <span class="project-tag">Robotics</span>
+                                <span class="project-tag">Python</span>
+                            </div>
+                            <a href="#" class="project-link">View Project <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="AI Vision System">
+                        </div>
+                        <div class="project-content">
+                            <h3>Intelligent Vision System</h3>
+                            <p>Developed a deep learning-based vision system for real-time object detection and tracking in industrial environments.</p>
+                            <div class="project-tags">
+                                <span class="project-tag">Computer Vision</span>
+                                <span class="project-tag">Deep Learning</span>
+                                <span class="project-tag">TensorFlow</span>
+                            </div>
+                            <a href="#" class="project-link">View Project <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="AI Assistant Project">
+                        </div>
+                        <div class="project-content">
+                            <h3>AI Assistant for Manufacturing</h3>
+                            <p>An intelligent assistant system that uses NLP to help technicians troubleshoot issues in manufacturing equipment.</p>
+                            <div class="project-tags">
+                                <span class="project-tag">NLP</span>
+                                <span class="project-tag">AI</span>
+                                <span class="project-tag">Cloud</span>
+                            </div>
+                            <a href="#" class="project-link">View Project <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline">
+                <h2 class="section-title">Work <span class="text-accent">Experience</span></h2>
+                <div class="timeline-item">
+                    <div class="timeline-date">2021 - Present</div>
+                    <div class="timeline-content">
+                        <h3>Senior AI Robotics Engineer</h3>
+                        <p>TechInnovate AI</p>
+                        <p>Leading a team in developing autonomous robotic systems with AI integration for industrial applications, with a focus on computer vision and machine learning.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2018 - 2021</div>
+                    <div class="timeline-content">
+                        <h3>AI Research Engineer</h3>
+                        <p>IntelliSystems Research</p>
+                        <p>Researched and developed machine learning algorithms for predictive maintenance and optimization in manufacturing systems.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2016 - 2018</div>
+                    <div class="timeline-content">
+                        <h3>Robotics Software Developer</h3>
+                        <p>AutoBot Technologies</p>
+                        <p>Developed software for autonomous navigation and manipulation systems for service robots.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-section">
+                <h2 class="section-title">Get In <span class="text-accent">Touch</span></h2>
+                <div class="contact-content">
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Your Email</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Your Message</label>
+                                <textarea id="message" required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn">Send Message</button>
+                        </form>
+                    </div>
+                    
+                    <div class="contact-info">
+                        <div class="contact-card">
+                            <h3><i class="fas fa-envelope"></i> Email</h3>
+                            <p>rohan.mehta@example.com</p>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <h3><i class="fas fa-phone"></i> Phone</h3>
+                            <p>+1 (555) 987-6543</p>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <h3><i class="fas fa-map-marker-alt"></i> Location</h3>
+                            <p>San Francisco, California</p>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <h3><i class="fas fa-share-alt"></i> Social Media</h3>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-github"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Rohan Mehta. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetSection = this.getAttribute('data-section');
+                    
+                    // Update active nav link
+                    navLinks.forEach(navLink => navLink.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show target section
+                    sections.forEach(section => {
+                        section.classList.remove('active');
+                        if (section.id === targetSection) {
+                            section.classList.add('active');
+                        }
+                    });
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+            });
+            
+            // Theme Customizer Toggle
+            const themeToggle = document.getElementById('themeToggle');
+            const themeCustomizer = document.getElementById('themeCustomizer');
+            const closeTheme = document.getElementById('closeTheme');
+            
+            themeToggle.addEventListener('click', function() {
+                themeCustomizer.classList.add('open');
+            });
+            
+            closeTheme.addEventListener('click', function() {
+                themeCustomizer.classList.remove('open');
+            });
+            
+            // Predefined Themes
+            const themeOptions = document.querySelectorAll('.theme-option');
+            
+            themeOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove active class from all options
+                    themeOptions.forEach(opt => opt.classList.remove('active'));
+                    
+                    // Add active class to clicked option
+                    this.classList.add('active');
+                    
+                    // Apply the selected theme
+                    const theme = this.getAttribute('data-theme');
+                    applyTheme(theme);
+                });
+            });
+            
+            // Custom Color Pickers
+            const primaryColor = document.getElementById('primaryColor');
+            const accentColor = document.getElementById('accentColor');
+            const backgroundColor = document.getElementById('backgroundColor');
+            const textColor = document.getElementById('textColor');
+            
+            primaryColor.addEventListener('input', updateCustomTheme);
+            accentColor.addEventListener('input', updateCustomTheme);
+            backgroundColor.addEventListener('input', updateCustomTheme);
+            textColor.addEventListener('input', updateCustomTheme);
+            
+            // Load saved theme from localStorage
+            const savedTheme = localStorage.getItem('portfolioTheme');
+            if (savedTheme) {
+                const theme = JSON.parse(savedTheme);
+                if (theme.isPredefined) {
+                    // Find and activate the predefined theme
+                    themeOptions.forEach(option => {
+                        if (option.getAttribute('data-theme') === theme.name) {
+                            option.classList.add('active');
+                            applyTheme(theme.name);
+                        }
+                    });
+                } else {
+                    // Apply custom theme
+                    document.documentElement.style.setProperty('--primary', theme.primary);
+                    document.documentElement.style.setProperty('--accent', theme.accent);
+                    document.documentElement.style.setProperty('--background', theme.background);
+                    document.documentElement.style.setProperty('--text', theme.text);
+                    
+                    // Update color pickers
+                    primaryColor.value = theme.primary;
+                    accentColor.value = theme.accent;
+                    backgroundColor.value = theme.background;
+                    textColor.value = theme.text;
+                }
+            }
+            
+            // Contact Form Validation
+            const contactForm = document.getElementById('contactForm');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Simple validation
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+                
+                if (name && email && message) {
+                    alert('Thank you for your message! I will get back to you soon.');
+                    contactForm.reset();
+                } else {
+                    alert('Please fill in all fields.');
+                }
+            });
+            
+            // Function to apply predefined theme
+            function applyTheme(themeName) {
+                let primary, accent, background, text, textSecondary, cardBg, glassBg, glassBorder;
+                
+                switch(themeName) {
+                    case 'deep-blue':
+                        primary = '#2563eb';
+                        accent = '#3b82f6';
+                        background = '#0f172a';
+                        text = '#f8fafc';
+                        break;
+                    case 'nature-green':
+                        primary = '#4CAF50';
+                        accent = '#8BC34A';
+                        background = '#0f1a15';
+                        text = '#ffffff';
+                        break;
+                    case 'sunset-orange':
+                        primary = '#FF5722';
+                        accent = '#FF9800';
+                        background = '#1a120f';
+                        text = '#ffffff';
+                        break;
+                    case 'ocean-blue':
+                        primary = '#2196F3';
+                        accent = '#03A9F4';
+                        background = '#0a1520';
+                        text = '#ffffff';
+                        break;
+                    case 'royal-purple':
+                        primary = '#9C27B0';
+                        accent = '#673AB7';
+                        background = '#140f1a';
+                        text = '#ffffff';
+                        break;
+                    case 'minimal-gray':
+                        primary = '#607D8B';
+                        accent = '#9E9E9E';
+                        background = '#1a1a1a';
+                        text = '#f5f5f5';
+                        break;
+                }
+                
+                textSecondary = text + 'cc';
+                cardBg = background + 'cc';
+                glassBg = background + '80';
+                glassBorder = text + '1a';
+                
+                document.documentElement.style.setProperty('--primary', primary);
+                document.documentElement.style.setProperty('--accent', accent);
+                document.documentElement.style.setProperty('--background', background);
+                document.documentElement.style.setProperty('--text', text);
+                document.documentElement.style.setProperty('--text-secondary', textSecondary);
+                document.documentElement.style.setProperty('--card-bg', cardBg);
+                document.documentElement.style.setProperty('--glass-bg', glassBg);
+                document.documentElement.style.setProperty('--glass-border', glassBorder);
+                
+                // Update color pickers
+                primaryColor.value = primary;
+                accentColor.value = accent;
+                backgroundColor.value = background;
+                textColor.value = text;
+                
+                // Save to localStorage
+                const theme = {
+                    name: themeName,
+                    primary: primary,
+                    accent: accent,
+                    background: background,
+                    text: text,
+                    isPredefined: true
+                };
+                
+                localStorage.setItem('portfolioTheme', JSON.stringify(theme));
+            }
+            
+            // Function to update custom theme
+            function updateCustomTheme() {
+                const primary = primaryColor.value;
+                const accent = accentColor.value;
+                const background = backgroundColor.value;
+                const text = textColor.value;
+                
+                const textSecondary = text + 'cc';
+                const cardBg = background + 'cc';
+                const glassBg = background + '80';
+                const glassBorder = text + '1a';
+                
+                document.documentElement.style.setProperty('--primary', primary);
+                document.documentElement.style.setProperty('--accent', accent);
+                document.documentElement.style.setProperty('--background', background);
+                document.documentElement.style.setProperty('--text', text);
+                document.documentElement.style.setProperty('--text-secondary', textSecondary);
+                document.documentElement.style.setProperty('--card-bg', cardBg);
+                document.documentElement.style.setProperty('--glass-bg', glassBg);
+                document.documentElement.style.setProperty('--glass-border', glassBorder);
+                
+                // Remove active class from predefined themes
+                themeOptions.forEach(option => option.classList.remove('active'));
+                
+                // Save to localStorage
+                const theme = {
+                    name: 'custom',
+                    primary: primary,
+                    accent: accent,
+                    background: background,
+                    text: text,
+                    isPredefined: false
+                };
+                
+                localStorage.setItem('portfolioTheme', JSON.stringify(theme));
+            }
+            
+            // Initialize particles.js
+            particlesJS('particles-js', {
+                particles: {
+                    number: {
+                        value: 80,
+                        density: {
+                            enable: true,
+                            value_area: 800
+                        }
+                    },
+                    color: {
+                        value: "#4F9DFF"
+                    },
+                    shape: {
+                        type: "circle",
+                        stroke: {
+                            width: 0,
+                            color: "#000000"
+                        }
+                    },
+                    opacity: {
+                        value: 0.5,
+                        random: true,
+                        anim: {
+                            enable: true,
+                            speed: 1,
+                            opacity_min: 0.1,
+                            sync: false
+                        }
+                    },
+                    size: {
+                        value: 3,
+                        random: true,
+                        anim: {
+                            enable: true,
+                            speed: 2,
+                            size_min: 0.1,
+                            sync: false
+                        }
+                    },
+                    line_linked: {
+                        enable: true,
+                        distance: 150,
+                        color: "#4F9DFF",
+                        opacity: 0.4,
+                        width: 1
+                    },
+                    move: {
+                        enable: true,
+                        speed: 1,
+                        direction: "none",
+                        random: true,
+                        straight: false,
+                        out_mode: "out",
+                        bounce: false,
+                        attract: {
+                            enable: false,
+                            rotateX: 600,
+                            rotateY: 1200
+                        }
+                    }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: {
+                        onhover: {
+                            enable: true,
+                            mode: "grab"
+                        },
+                        onclick: {
+                            enable: true,
+                            mode: "push"
+                        },
+                        resize: true
+                    },
+                    modes: {
+                        grab: {
+                            distance: 140,
+                            line_linked: {
+                                opacity: 1
+                            }
+                        },
+                        push: {
+                            particles_nb: 4
+                        }
+                    }
+                },
+                retina_detect: true
+            });
+        });
+    </script>
+</body>
+</html>
